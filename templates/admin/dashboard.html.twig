@@ -1,0 +1,98 @@
+{# templates/admin/dashboard.html.twig #}
+{% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% block content %}
+	<style>
+		.dashboard-container {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 1.5rem;
+			margin-top: 1rem;
+		}
+
+		.dashboard-card {
+			flex: 1 1 calc(25% - 1.5rem);
+			background: linear-gradient(to right, #007bff, #0056b3);
+			color: white;
+			border-radius: 0.75rem;
+			padding: 1.5rem;
+			box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+			transition: transform 0.2s;
+		}
+
+		.dashboard-card:hover {
+			transform: translateY(-5px);
+		}
+
+		.dashboard-card.success {
+			background: linear-gradient(to right, #28a745, #1e7e34);
+		}
+
+		.dashboard-card.info {
+			background: linear-gradient(to right, #17a2b8, #117a8b);
+		}
+
+		.dashboard-card.warning {
+			background: linear-gradient(to right, #ffc107, #d39e00);
+			color: #212529;
+		}
+
+		.dashboard-card h5 {
+			margin-bottom: 0.75rem;
+			font-size: 1.25rem;
+		}
+
+		.dashboard-card .display-4 {
+			font-size: 2.5rem;
+			font-weight: bold;
+		}
+
+		.dashboard-card a {
+			margin-top: 1rem;
+		}
+
+		@media(max-width: 992px) {
+			.dashboard-card {
+				flex: 1 1 calc(50% - 1.5rem);
+			}
+		}
+
+		@media(max-width: 576px) {
+			.dashboard-card {
+				flex: 1 1 100%;
+			}
+		}
+	</style>
+	<main>
+
+
+		<h1 class="mb-4">Tableau de bord</h1>
+
+		<div class="dashboard-container">
+			<div class="dashboard-card">
+				<h5>Utilisateurs</h5>
+				<p class="display-4">{{ totalUsers }}</p>
+				<a href="{{ path('admin', {'crudControllerFqcn': 'App\\Controller\\Admin\\UserCrudController'}) }}" class="btn btn-light btn-sm">Voir</a>
+			</div>
+
+			<div class="dashboard-card success">
+				<h5>Vols</h5>
+				<p class="display-4">{{ totalVols }}</p>
+				<a href="{{ path('admin', {'crudControllerFqcn': 'App\\Controller\\Admin\\VolCrudController'}) }}" class="btn btn-light btn-sm">Voir</a>
+			</div>
+
+			<div class="dashboard-card info">
+				<h5>Réservations</h5>
+				<p class="display-4">{{ totalReservations }}</p>
+				<a href="{{ path('admin', {'crudControllerFqcn': 'App\\Controller\\Admin\\ReservationCrudController'}) }}" class="btn btn-light btn-sm">Voir</a>
+			</div>
+
+			<div class="dashboard-card warning">
+				<h5>Avions</h5>
+				<p class="display-4">{{ totalAvions }}</p>
+				<a href="{{ path('admin', {'crudControllerFqcn': 'App\\Controller\\Admin\\AvionCrudController'}) }}" class="btn btn-dark btn-sm">Voir</a>
+			</div>
+		</div>
+
+	</main>
+{% endblock %}

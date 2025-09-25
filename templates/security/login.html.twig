@@ -1,0 +1,89 @@
+{% extends 'layouts/base.html.twig' %}
+
+{% block title %}Connexion | Hopes Airlines{% endblock %}
+
+{% block body %}
+<div class="min-h-screen bg-gradient-to-br from-[#f5f7fa] to-[#e4f0fb] p-0">
+    <div class="flex flex-wrap">
+        <!-- Section Hero - Pleine hauteur -->
+        <div class="w-full lg:w-1/2 bg-[linear-gradient(rgba(93,156,236,0.9),rgba(93,156,236,0.9)),url('https://images.unsplash.com/photo-1556388158-158ea5ccacbd?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')] bg-cover bg-center text-white p-20 min-h-screen flex flex-col justify-center">
+            <div class="mb-12">
+                <svg width="100" height="100" viewBox="0 0 100 100">
+                    <path d="M50 15 L80 50 L50 75 L20 50 Z" fill="white" stroke="#FFA500" stroke-width="2"/>
+                    <path d="M50 75 L50 90" stroke="#FFA500" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <h1 class="text-4xl font-extrabold leading-tight mb-8 text-shadow-md">L'avenir du voyage commence ici</h1>
+
+            <div class="space-y-3">
+                <div class="relative pl-10 py-2 text-lg before:content-['✈'] before:absolute before:left-0 before:text-orange-500 before:font-bold">Accès prioritaire aux meilleures offres</div>
+                <div class="relative pl-10 py-2 text-lg before:content-['✈'] before:absolute before:left-0 before:text-orange-500 before:font-bold">Service premium à chaque étape</div>
+                <div class="relative pl-10 py-2 text-lg before:content-['✈'] before:absolute before:left-0 before:text-orange-500 before:font-bold">Des destinations inoubliables</div>
+                <div class="relative pl-10 py-2 text-lg before:content-['✈'] before:absolute before:left-0 before:text-orange-500 before:font-bold">Programme de fidélité exclusif</div>
+            </div>
+
+            <div class="mt-8">
+                <p class="italic text-xl border-l-4 border-orange-500 pl-6 my-8">"Hopes Airlines a transformé ma façon de voyager. Un service impeccable à chaque vol."</p>
+                <p class="font-bold">— Marc D., Voyageur Platinum</p>
+            </div>
+        </div>
+
+        <!-- Formulaire de connexion - Pleine hauteur -->
+        <div class="w-full lg:w-1/2 bg-white p-20 min-h-screen flex flex-col justify-center shadow-[-5px_0_15px_rgba(0,0,0,0.05)]">
+            <div class="max-w-lg mx-auto w-full">
+                <h2 class="text-3xl text-slate-800 font-bold mb-10 text-center">Connexion</h2>
+
+                {% if error %}
+                    <div class="alert alert-danger rounded-full text-center mb-4 bg-red-100 text-red-800 px-4 py-2 rounded-full">
+                        {{ error.messageKey|trans(error.messageData, 'security') }}
+                    </div>
+                {% endif %}
+
+                {% if app.user %}
+                    <div class="alert alert-success rounded-full text-center mb-4 bg-green-100 text-green-800 px-4 py-2 rounded-full">
+                        Vous êtes connecté(e) en tant que {{ app.user.userIdentifier }}
+                        <a href="{{ path('app_logout') }}" class="font-bold ml-2">Déconnexion</a>
+                    </div>
+                {% endif %}
+
+                <form method="post">
+                    <div class="mb-1">
+                        <label for="inputEmail" class="block text-lg mb-2 font-medium text-gray-800">Adresse e-mail</label>
+                        <input style="height: 3rem;" type="email" value="{{ last_username }}" name="email" id="inputEmail"
+                               class="w-full px-6 py-4 rounded-lg border border-gray-200 text-lg focus:outline-none focus:ring-2 focus:ring-blue-500 mb-6"
+                               placeholder="exemple@hopes.com" required autofocus>
+                    </div>
+
+                    <div class="mb-1">
+                        <label for="inputPassword" class="block text-lg mb-2 font-medium text-gray-800">Mot de passe</label>
+                        <input style="height: 3rem;" type="password" name="password" id="inputPassword"
+                               class="w-full px-6 py-4 rounded-lg border border-gray-200 text-lg focus:outline-none focus:ring-2 focus:ring-blue-500 mb-6"
+                               placeholder="Votre mot de passe" required>
+                    </div>
+
+                    <div class="flex justify-between items-center mb-8 mt-2">
+                        <div class="flex items-center">
+                            <input class="form-check-input mr-2" type="checkbox" id="rememberMe" name="_remember_me">
+                            <label class="form-check-label" for="rememberMe">Rester connecté</label>
+                        </div>
+                        <a href="#" class="text-blue-500 hover:underline">Mot de passe oublié ?</a>
+                    </div>
+
+                    <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+                    <button class="w-full bg-gradient-to-r from-[#5D9CEC] to-[#FFA500] border-none rounded-full font-semibold px-6 py-4 text-lg tracking-wider transition-all duration-300 mb-8 hover:opacity-90" type="submit">
+                        Se connecter
+                    </button>
+
+                    <div class="text-center pt-6 border-t">
+                        <p class="mb-0">Nouveau chez Hopes Airlines ?
+                            <a href="{{ path('app_register') }}" class="font-bold text-blue-500 hover:underline">Créer un compte</a>
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

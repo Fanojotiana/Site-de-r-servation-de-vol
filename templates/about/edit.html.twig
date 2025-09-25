@@ -1,0 +1,100 @@
+{% extends 'layouts/base.html.twig' %}
+
+{% block title %}Modifier le profil
+{% endblock %}
+
+{% block body %}
+	<style>
+		.edit-container {
+			max-width: 600px;
+			margin: 40px auto;
+			background-color: #0facacff;
+			padding: 30px;
+			border-radius: 8px;
+			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+			font-family: Arial, sans-serif;
+		}
+
+		h1 {
+			font-size: 24px;
+			text-align: center;
+			color: #2c3e50;
+			margin-bottom: 25px;
+		}
+
+		form div {
+			margin-bottom: 15px;
+		}
+
+		label {
+			display: block;
+			margin-bottom: 5px;
+			font-weight: bold;
+			color: #34495e;
+		}
+
+		input,
+		textarea,
+		select {
+			width: 100%;
+			padding: 10px;
+			font-size: 14px;
+			border: 1px solid #bdc3c7;
+			border-radius: 4px;
+		}
+
+		.btn {
+			padding: 10px 16px;
+			text-decoration: none;
+			font-weight: bold;
+			border-radius: 4px;
+			font-size: 14px;
+			border: none;
+			cursor: pointer;
+			display: inline-block;
+			margin-right: 10px;
+		}
+
+		.btn-primary {
+			background-color: #3498db;
+			color: white;
+		}
+
+		.btn-secondary {
+			background-color: #e67e22;
+			color: white;
+		}
+
+		.btn-danger {
+			background-color: #e74c3c;
+			color: white;
+		}
+
+		.btn:hover {
+			opacity: 0.9;
+		}
+
+		.back-link {
+			display: inline-block;
+			margin-top: 20px;
+			color: #7f8c8d;
+			text-decoration: none;
+		}
+
+		.back-link:hover {
+			text-decoration: underline;
+		}
+	</style>
+
+	<div class="edit-container">
+		<h1>Modifier le profil</h1>
+
+		{{ include('about/form.html.twig', {'button_label': 'Mettre à jour'}) }}
+
+		<a href="{{ path('app.about.index') }}" class="back-link">← Retour à la liste</a>
+
+		<div style="margin-top: 20px;">
+			{{ include('about/delete_form.html.twig') }}
+		</div>
+	</div>
+{% endblock %}

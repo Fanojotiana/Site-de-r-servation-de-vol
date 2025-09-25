@@ -1,0 +1,108 @@
+{% extends 'layouts/base.html.twig' %}
+
+{% block title %}Inscription | Hopes Airlines
+{% endblock %}
+
+{% block body %}
+	<div class="min-h-screen bg-gradient-to-br from-[#f5f7fa] to-[#e4f0fb] p-0">
+		<div
+			class="flex flex-wrap">
+			<!-- Section Hero - Pleine hauteur -->
+			<div class="w-full lg:w-1/2 bg-[linear-gradient(rgba(93,156,236,0.9),rgba(93,156,236,0.9)),url('https://images.unsplash.com/photo-1556388158-158ea5ccacbd?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')] bg-cover bg-center text-white p-20 min-h-screen flex flex-col justify-center">
+				<div class="mb-12">
+					<svg width="100" height="100" viewbox="0 0 100 100">
+						<path d="M50 15 L80 50 L50 75 L20 50 Z" fill="white" stroke="#FFA500" stroke-width="2"/>
+						<path d="M50 75 L50 90" stroke="#FFA500" stroke-width="3" stroke-linecap="round"/>
+					</svg>
+				</div>
+
+				<h1 class="text-4xl font-extrabold leading-tight mb-8 text-shadow-md">Rejoignez notre communauté de voyageurs</h1>
+
+				<div class="space-y-3">
+					<div class="relative pl-10 py-2 text-lg before:content-['✈'] before:absolute before:left-0 before:text-orange-500 before:font-bold">Accès à des offres exclusives membres</div>
+					<div class="relative pl-10 py-2 text-lg before:content-['✈'] before:absolute before:left-0 before:text-orange-500 before:font-bold">Gagnez des miles sur chaque voyage</div>
+					<div class="relative pl-10 py-2 text-lg before:content-['✈'] before:absolute before:left-0 before:text-orange-500 before:font-bold">Service client prioritaire 24/7</div>
+					<div class="relative pl-10 py-2 text-lg before:content-['✈'] before:absolute before:left-0 before:text-orange-500 before:font-bold">Check-in en ligne rapide</div>
+				</div>
+
+				<div class="mt-8">
+					<p class="italic text-xl border-l-4 border-orange-500 pl-6 my-8">"Depuis que je suis membre Hopes Airlines, chaque voyage est une expérience premium."</p>
+					<p class="font-bold">— Claire T., Membre Gold</p>
+				</div>
+			</div>
+
+			<!-- Formulaire d'inscription - Pleine hauteur -->
+			<div class="w-full lg:w-1/2 bg-white p-20 min-h-screen flex flex-col justify-center shadow-[-5px_0_15px_rgba(0,0,0,0.05)]">
+				<div class="max-w-lg mx-auto w-full mt-16 lg:mt-0">
+					<h2 class="text-3xl text-slate-800 font-bold mb-10 text-center">Créer un compte</h2>
+
+					{% if form_errors(registrationForm) %}
+						<div class="bg-red-100 text-red-800 px-4 py-2 rounded-full text-center mb-4">
+							{{ form_errors(registrationForm) }}
+						</div>
+					{% endif %}
+
+					{{ form_start(registrationForm, {'attr': {'class': 'register-form'}}) }}
+
+					<div class="mb-1">
+						{{ form_label(registrationForm.username, null, {'label_attr': {'class': 'block text-lg mb-2 font-medium text-gray-800'}}) }}
+						{{ form_widget(registrationForm.username, {'attr': {
+                        'class': 'w-full px-6 py-4 rounded-lg border border-gray-200 text-lg focus:outline-none focus:ring-2 focus:ring-blue-500 mb-6',
+                        'placeholder': 'Nom d\'utilisateur'
+                    }}) }}
+                    {{ form_errors(registrationForm.username) }}
+                </div>
+
+                <div class="mb-1">
+                    {{ form_label(registrationForm.email, null, {'label_attr': {'class': 'block text-lg mb-2 font-medium text-gray-800'}}) }}
+                    {{ form_widget(registrationForm.email, {'attr': {
+                        'class': 'w-full px-6 py-4 rounded-lg border border-gray-200 text-lg focus:outline-none focus:ring-2 focus:ring-blue-500 mb-6',
+                        'placeholder': 'email@exemple.com'
+                    }}) }}
+                    {{ form_errors(registrationForm.email) }}
+                </div>
+
+                <div class="mb-1">
+                    {{ form_label(registrationForm.plainPassword.first, null, {'label_attr': {'class': 'block text-lg mb-2 font-medium text-gray-800'}}) }}
+                    {{ form_widget(registrationForm.plainPassword.first, {'attr': {
+                        'class': 'w-full px-6 py-4 rounded-lg border border-gray-200 text-lg focus:outline-none focus:ring-2 focus:ring-blue-500 mb-6',
+                        'placeholder': '••••••••'
+                    }}) }}
+                    {{ form_errors(registrationForm.plainPassword.first) }}
+                </div>
+
+                <div class="mb-8">
+                    {{ form_label(registrationForm.plainPassword.second, null, {'label_attr': {'class': 'block text-lg mb-2 font-medium text-gray-800'}}) }}
+                    {{ form_widget(registrationForm.plainPassword.second, {'attr': {
+                        'class': 'w-full px-6 py-4 rounded-lg border border-gray-200 text-lg focus:outline-none focus:ring-2 focus:ring-blue-500 mb-6',
+                        'placeholder': 'Confirmez votre mot de passe'
+                    }}) }}
+                    {{ form_errors(registrationForm.plainPassword.second) }}
+                </div>
+
+                <div class="my-8">
+                    <div class="flex items-center">
+                        {{ form_widget(registrationForm.agreeTerms, {'attr': {'class': 'mr-2'}}) }}
+                        <label class="text-blue-500 cursor-pointer" for="{{ registrationForm.agreeTerms.vars.id }}">
+                            J'accepte les <a href="#" class="font-bold hover:underline">conditions d'utilisation</a>
+                        </label>
+                    </div>
+                    {{ form_errors(registrationForm.agreeTerms) }}
+                </div>
+
+                <button type="submit" class="w-full bg-gradient-to-r from-[#5D9CEC] to-[#FFA500] border-none rounded-full font-semibold px-6 py-4 text-lg tracking-wider transition-all duration-300 mb-8 hover:opacity-90">
+                    S'inscrire maintenant
+                </button>
+
+                <div class="text-center pt-6 border-t">
+                    <p class="mb-0">Déjà membre ?
+                        <a href="{{ path('app_login') }}" class="font-bold text-blue-500 hover:underline">Connectez-vous</a>
+                    </p>
+                </div>
+
+                {{ form_end(registrationForm) }}
+					</div>
+				</div>
+			</div>
+		</div>
+	{% endblock %}

@@ -1,0 +1,122 @@
+{% extends 'layouts/base.html.twig' %}
+
+{% block title %}Détails du profil
+{% endblock %}
+
+{% block body %}
+	<style>
+		.details-container {
+			max-width: 700px;
+			margin: 40px auto;
+			background-color: #fff;
+			padding: 30px;
+			border-radius: 8px;
+			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+			font-family: Arial, sans-serif;
+		}
+
+		h1 {
+			font-size: 24px;
+			color: #2c3e50;
+			text-align: center;
+			margin-bottom: 25px;
+		}
+
+		table {
+			width: 100%;
+			border-collapse: collapse;
+			margin-bottom: 30px;
+		}
+
+		th,
+		td {
+			padding: 12px 16px;
+			text-align: left;
+			border-bottom: 1px solid #ecf0f1;
+		}
+
+		th {
+			width: 30%;
+			background-color: #f5f6fa;
+			color: #34495e;
+		}
+
+		td {
+			color: #2d3436;
+		}
+
+		.actions {
+			display: flex;
+			justify-content: center;
+			gap: 10px;
+		}
+
+		.btn {
+			padding: 10px 16px;
+			text-decoration: none;
+			font-weight: bold;
+			border-radius: 4px;
+			font-size: 14px;
+			border: none;
+			cursor: pointer;
+		}
+
+		.btn-primary {
+			background-color: #3498db;
+			color: white;
+		}
+
+		.btn-secondary {
+			background-color: #f1c40f;
+			color: white;
+		}
+
+		.btn-danger {
+			background-color: #e74c3c;
+			color: white;
+		}
+
+		.btn:hover {
+			opacity: 0.9;
+		}
+	</style>
+
+	<div class="details-container">
+		<h1>Détails du profil</h1>
+
+		<table>
+			<tbody>
+				<tr>
+					<th>ID</th>
+					<td>{{ about.id }}</td>
+				</tr>
+				<tr>
+					<th>Nom</th>
+					<td>{{ about.nom }}</td>
+				</tr>
+				<tr>
+					<th>Email</th>
+					<td>{{ about.email }}</td>
+				</tr>
+				<tr>
+					<th>Téléphone</th>
+					<td>{{ about.phone }}</td>
+				</tr>
+				<tr>
+					<th>Sexe</th>
+					<td>{{ about.sexe }}</td>
+				</tr>
+				<tr>
+					<th>Adresse</th>
+					<td>{{ about.adresse }}</td>
+				</tr>
+			</tbody>
+		</table>
+
+		<div class="actions">
+			<a href="{{ path('app.about.index') }}" class="btn btn-primary">← Retour</a>
+			<a href="{{ path('app.about.edit', {'id': about.id}) }}" class="btn btn-secondary">✏️ Modifier</a>
+			{{ include('about/delete_form.html.twig') }}
+		</div>
+	</div>
+{% endblock %}
